@@ -81,6 +81,9 @@ html[lang="en"] .hero h1{line-height:1.02;letter-spacing:-.02em}
 .col:nth-child(2){animation-name:scrollDown;animation-duration:46s;margin-top:-60px}
 .col:nth-child(3){animation-duration:52s}
 .wall:hover .col{animation-play-state:paused}
+.wall.static{height:auto;align-items:center;-webkit-mask-image:none;mask-image:none}
+.wall.static .col{animation:none}
+.wall.static .col:nth-child(2){margin-top:60px}
 @keyframes scrollUp{to{transform:translateY(-50%)}}
 @keyframes scrollDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 .tile{position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;flex-shrink:0}
@@ -321,6 +324,7 @@ AR.soon="الفيديو قريب";T.ar=AR;
 
 let lang="ar",filter="all";
 const $=s=>document.querySelector(s);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ytId=u=>((u||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 const vmId=u=>((u||"").match(/vimeo\.com\/(?:video\/)?(\d+)/)||[])[1];
 const RATIO={wide:"16/9",tall:"9/16",sq:"1/1"};
@@ -328,8 +332,8 @@ const TINTS=["linear-gradient(160deg,#1B2A52,#0D1424)","linear-gradient(160deg,#
 
 function media(p,i){
   const id=ytId(p.video), cov=p.cover||(id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:"");
+  if(p.video&&!id&&!vmId(p.video)&&!reduce) return `<video src="${p.video}"${cov?` poster="${cov}"`:""} muted loop playsinline preload="metadata" data-auto></video>`;
   if(cov) return `<img src="${cov}" alt="" loading="lazy">`;
-  if(p.video&&!vmId(p.video)) return `<video src="${p.video}#t=0.1" muted loop playsinline preload="metadata"></video>`;
   return `<div class="ph" style="background:${TINTS[i%4]}"><em>${CATS[p.cat][lang]}</em><strong>${p[lang].t}</strong></div>`;
 }
 function player(url){
@@ -348,13 +352,14 @@ $("#plX").onclick=closeP; $("#pl").onclick=e=>{if(e.target.id==="pl")closeP();};
 $("#pl").addEventListener("cancel",()=>$("#plBox").innerHTML="");
 
 function renderWall(){
-  const order=PROJECTS.map((p,i)=>i), cols=[[],[],[]];
-  order.forEach((i,k)=>cols[k%3].push(i));
-  const shapeH={wide:"16/9",tall:"4/5",sq:"1/1"};
+  const few=PROJECTS.length<6, cols=[[],[],[]];
+  PROJECTS.forEach((p,k)=>cols[k%3].push(k));
+  $("#wall").classList.toggle("static",few);
   $("#wall").innerHTML=cols.map(c=>{
-    const items=c.concat(c,c.length<3?c:[]).map(i=>{const p=PROJECTS[i];
-      return `<div class="tile" data-i="${i}" style="aspect-ratio:${p.shape==="tall"?"4/5":shapeH[p.shape]}">${media(p,i)}<span class="pb"></span></div>`;}).join("");
-    return `<div class="col">${items}${items}</div>`;
+    const list=few?c:c.concat(c,c.length<3?c:[]);
+    const items=list.map(i=>{const p=PROJECTS[i];
+      return `<div class="tile" data-i="${i}" style="aspect-ratio:${few?"9/16":(p.shape==="tall"?"4/5":RATIO[p.shape])}">${media(p,i)}<span class="pb"></span></div>`;}).join("");
+    return `<div class="col">${items}${few?"":items}</div>`;
   }).join("");
 }
 function renderWork(){
@@ -368,7 +373,6 @@ function renderWork(){
       <div class="tile" style="aspect-ratio:${RATIO[p.shape]}">${media(p,i)}<span class="pb"></span><span class="dur">${p.time||""}</span></div>
       <div class="cap"><strong>${p[lang].t}</strong><span>${p[lang].d}</span></div></button>`;
   }).join("");
-  document.querySelectorAll("#grid video").forEach(v=>{const b=v.closest(".clip");b.onmouseenter=()=>v.play().catch(()=>{});b.onmouseleave=()=>v.pause();});
 }
 function renderRest(){
   $("#stats").innerHTML=STATS.map(s=>`<div><b>${s.n}</b><span>${s[lang]}</span></div>`).join("");
@@ -377,12 +381,14 @@ function renderRest(){
   $("#steps").innerHTML=STEPS[lang].map(([b,p])=>`<li><b>${b}</b><p>${p}</p></li>`).join("");
   $("#tools").innerHTML=TOOLS.map(t=>`<span class="lat">${t}</span>`).join("");
 }
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{});}else v.pause();}),{threshold:.25}):null;
+function autoPlay(){document.querySelectorAll("video[data-auto]").forEach(v=>{v.muted=true;io?io.observe(v):v.play().catch(()=>{});});}
 function setLang(l){
   lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
   document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=T[l][e.dataset.i18n]);
   document.querySelectorAll("[data-i18n-html]").forEach(e=>e.innerHTML=T[l][e.dataset.i18nHtml]);
   $("#lang").textContent=l==="ar"?"EN":"ع";
-  renderWall();renderWork();renderRest();
+  renderWall();renderWork();renderRest();autoPlay();
 }
 $("#lang").onclick=()=>setLang(lang==="ar"?"en":"ar");
 $("#filters").onclick=e=>{const b=e.target.closest("button");if(b){filter=b.dataset.k;renderWork();}};
