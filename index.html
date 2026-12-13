@@ -159,6 +159,9 @@ dialog::backdrop{background:rgba(4,7,14,.9);backdrop-filter:blur(6px)}
 .player.tall{aspect-ratio:9/16;height:80vh;width:auto;margin-inline:auto}
 .player iframe,.player video{width:100%;height:100%;border:0;display:block}
 .player .none{color:var(--dim);padding:20px;text-align:center}
+.player.gallery{aspect-ratio:auto;display:block;max-height:82vh;overflow-y:auto;background:#0B0F1C}
+.player.gallery img{display:block;width:100%;height:auto}
+.player.gallery img+img{margin-top:6px}
 .pmeta{display:flex;justify-content:space-between;align-items:start;gap:20px;padding:16px 2px}
 .pmeta h3{font-size:20px;font-weight:600}
 .pmeta p{color:var(--dim);font-size:15px}
@@ -288,6 +291,10 @@ const PROJECTS = [
   {cat:"social", shape:"tall", time:"0:37", video:"videos/tawfeer-oil.mp4", cover:"images/tawfeer-oil.jpg",
    ar:{t:"زيت التوفير", d:"ريلز لمركز تغيير زيت السيارات."},
    en:{t:"Tawfeer Oil", d:"Reel for a car oil-change centre."}},
+  {cat:"branding", shape:"wide", time:"", cover:"images/emkanat/03.jpg",
+   images:["images/emkanat/01.jpg","images/emkanat/02.jpg","images/emkanat/03.jpg","images/emkanat/04.jpg","images/emkanat/05.jpg","images/emkanat/06.jpg","images/emkanat/07.jpg","images/emkanat/08.jpg","images/emkanat/09.jpg","images/emkanat/10.jpg"],
+   ar:{t:"EMKANAT", d:"هوية بصرية لوكالة تسويق: اللوجو، والخطوط، والألوان، والمطبوعات."},
+   en:{t:"EMKANAT", d:"Visual identity for a marketing agency: logo, type, colour and stationery."}},
 ];
 
 /* أرقام عنك: عدّلها لأرقامك الحقيقية */
@@ -301,7 +308,7 @@ const CLIENTS = [];
 const TOOLS = ["After Effects","Premiere Pro","Illustrator","Photoshop"];
 /* ==================================================== */
 
-const CATS={all:{ar:"الكل",en:"All"},motion:{ar:"موشن جرافيك",en:"Motion graphics"},ads:{ar:"إعلانات",en:"Commercials"},social:{ar:"سوشيال ميديا",en:"Social media"},logo:{ar:"تحريك لوجو",en:"Logo animation"}};
+const CATS={all:{ar:"الكل",en:"All"},motion:{ar:"موشن جرافيك",en:"Motion graphics"},ads:{ar:"إعلانات",en:"Commercials"},social:{ar:"سوشيال ميديا",en:"Social media"},logo:{ar:"تحريك لوجو",en:"Logo animation"},branding:{ar:"هوية بصرية",en:"Branding"}};
 const STEPS={
   ar:[["الفهم","نتكلم عن الهدف، والجمهور، والمنصة اللي هيتنشر عليها."],["السكريبت والستوري بورد","الرسالة متقسّمة على الثواني قبل أي تصميم."],["التصميم والتحريك","ستايل فريمز، وبعدين أنيميشن ومونتاج وصوت."],["التسليم","إكسبورت بكل المقاسات اللي محتاجها."]],
   en:[["Brief","Goal, audience and the platform it will run on."],["Script & storyboard","The message mapped second by second before any design."],["Design & animation","Styleframes, then animation, edit and sound."],["Delivery","Exports in every size you need."]],
@@ -343,7 +350,8 @@ function player(url){
 }
 function openP(i){
   const p=PROJECTS[i],box=$("#plBox"); box.className="player"+(p.shape==="tall"?" tall":"");
-  box.innerHTML=p.video?player(p.video):`<div class="none">${T[lang].soon}</div>`;
+  box.className="player"+(p.images?" gallery":(p.shape==="tall"?" tall":""));
+  box.innerHTML=p.images?p.images.map(s=>`<img src="${s}" alt="" loading="lazy">`).join(""):p.video?player(p.video):`<div class="none">${T[lang].soon}</div>`;
   $("#plT").textContent=p[lang].t; $("#plD").textContent=`${p[lang].d} · ${CATS[p.cat][lang]} · ${p.time||""}`;
   $("#pl").showModal();
 }
@@ -352,8 +360,8 @@ $("#plX").onclick=closeP; $("#pl").onclick=e=>{if(e.target.id==="pl")closeP();};
 $("#pl").addEventListener("cancel",()=>$("#plBox").innerHTML="");
 
 function renderWall(){
-  const few=PROJECTS.length<6, cols=[[],[],[]];
-  PROJECTS.forEach((p,k)=>cols[k%3].push(k));
+  const vids=PROJECTS.map((p,i)=>i).filter(i=>PROJECTS[i].video), few=vids.length<6, cols=[[],[],[]];
+  (few?vids:PROJECTS.map((p,i)=>i)).forEach((i,k)=>cols[k%3].push(i));
   $("#wall").classList.toggle("static",few);
   $("#wall").innerHTML=cols.map(c=>{
     const list=few?c:c.concat(c,c.length<3?c:[]);
@@ -370,7 +378,7 @@ function renderWork(){
   $("#grid").innerHTML=PROJECTS.map((p,i)=>{
     const cls=(p===vis[vis.length-1]&&lastAlone)?"full":(p.shape==="wide"?"":p.shape);
     return `<button class="clip ${cls}" type="button" data-i="${i}" ${filter!=="all"&&p.cat!==filter?"hidden":""}>
-      <div class="tile" style="aspect-ratio:${RATIO[p.shape]}">${media(p,i)}<span class="pb"></span><span class="dur">${p.time||""}</span></div>
+      <div class="tile" style="aspect-ratio:${RATIO[p.shape]}">${media(p,i)}<span class="pb"></span>${p.time?`<span class="dur">${p.time}</span>`:""}</div>
       <div class="cap"><strong>${p[lang].t}</strong><span>${p[lang].d}</span></div></button>`;
   }).join("");
 }
