@@ -112,7 +112,7 @@ html[lang="en"] .sh h2{line-height:1.05}
 .filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;grid-auto-flow:dense}
 .clip{grid-column:span 6;align-self:start;background:none;border:0;text-align:start;font:inherit;color:inherit;cursor:pointer}
-.clip.tall{grid-column:span 3}
+.clip.tall{grid-column:span 4}
 .clip.sq{grid-column:span 4}
 .clip.full{grid-column:span 12}
 .clip .tile{width:100%}
@@ -276,13 +276,15 @@ dialog::backdrop{background:rgba(4,7,14,.9);backdrop-filter:blur(6px)}
    cat   : motion | ads | social | logo
    shape : wide (16:9) | tall (9:16) | sq (1:1)                 */
 const PROJECTS = [
-  {cat:"ads",    shape:"wide", time:"0:30", video:"", cover:"", ar:{t:"اسم المشروع", d:"إعلان ديجيتال لبراند."},     en:{t:"Project name", d:"Digital commercial for a brand."}},
-  {cat:"social", shape:"tall", time:"0:15", video:"", cover:"", ar:{t:"اسم المشروع", d:"ريلز لحملة سوشيال ميديا."},  en:{t:"Project name", d:"Reels for a social campaign."}},
-  {cat:"social", shape:"tall", time:"0:20", video:"", cover:"", ar:{t:"اسم المشروع", d:"فيديو قصير لتيك توك."},      en:{t:"Project name", d:"Short-form video for TikTok."}},
-  {cat:"motion", shape:"wide", time:"1:20", video:"", cover:"", ar:{t:"اسم المشروع", d:"فيديو موشن جرافيك توضيحي."}, en:{t:"Project name", d:"Explainer motion video."}},
-  {cat:"logo",   shape:"sq",   time:"0:06", video:"", cover:"", ar:{t:"اسم المشروع", d:"تحريك لوجو."},               en:{t:"Project name", d:"Logo animation."}},
-  {cat:"motion", shape:"sq",   time:"0:40", video:"", cover:"", ar:{t:"اسم المشروع", d:"إنفوجرافيك متحرك."},         en:{t:"Project name", d:"Animated infographic."}},
-  {cat:"ads",    shape:"sq",   time:"0:25", video:"", cover:"", ar:{t:"اسم المشروع", d:"إعلان منتج."},               en:{t:"Project name", d:"Product ad."}},
+  {cat:"ads",    shape:"tall", time:"0:53", video:"videos/huwiyatak.mp4",   cover:"images/huwiyatak.jpg",
+   ar:{t:"هويتك الفريدة", d:"إعلان لخدمة مشجّرات العائلة: الأسماء بتتحوّل لشجرة ولوحة فنية."},
+   en:{t:"Huwiyatak", d:"Ad for a family-tree artwork service: names grow into a tree and a framed piece."}},
+  {cat:"motion", shape:"tall", time:"0:30", video:"videos/rosh-global.mp4", cover:"images/rosh-global.jpg",
+   ar:{t:"ROSH GLOBAL", d:"فيديو موشن جرافيك لشركة، بستايل الورق والكولاج."},
+   en:{t:"ROSH GLOBAL", d:"Corporate motion graphics piece in a paper-collage style."}},
+  {cat:"social", shape:"tall", time:"0:37", video:"videos/tawfeer-oil.mp4", cover:"images/tawfeer-oil.jpg",
+   ar:{t:"زيت التوفير", d:"ريلز لمركز تغيير زيت السيارات."},
+   en:{t:"Tawfeer Oil", d:"Reel for a car oil-change centre."}},
 ];
 
 /* أرقام عنك: عدّلها لأرقامك الحقيقية */
@@ -328,7 +330,7 @@ function media(p,i){
   const id=ytId(p.video), cov=p.cover||(id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:"");
   if(cov) return `<img src="${cov}" alt="" loading="lazy">`;
   if(p.video&&!vmId(p.video)) return `<video src="${p.video}#t=0.1" muted loop playsinline preload="metadata"></video>`;
-  return `<div class="ph" style="background:${TINTS[i%4]}"><em>${CATS[p.cat][lang]}</em><strong>${p.en.t}</strong></div>`;
+  return `<div class="ph" style="background:${TINTS[i%4]}"><em>${CATS[p.cat][lang]}</em><strong>${p[lang].t}</strong></div>`;
 }
 function player(url){
   let id=ytId(url); if(id) return `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="video"></iframe>`;
