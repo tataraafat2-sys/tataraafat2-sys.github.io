@@ -136,8 +136,8 @@ html[lang="en"] .sh h2{line-height:1.05}
 .arrows button:hover{background:rgba(255,255,255,.1)}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:ltr;padding-bottom:4px}
 .track::-webkit-scrollbar{display:none}
-.track img{flex:0 0 auto;width:min(56%,700px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;cursor:zoom-in;background:var(--card)}
-@media (max-width:700px){.track img{width:86%}}
+.track img{flex:0 0 auto;height:min(62vh,520px);width:auto;max-width:86%;object-fit:contain;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;cursor:zoom-in;background:var(--card)}
+@media (max-width:700px){.track img{height:360px}}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;counter-reset:s}
@@ -310,6 +310,10 @@ const PROJECTS = [
   {cat:"social", shape:"tall", time:"0:37", video:"videos/tawfeer-oil.mp4", cover:"images/tawfeer-oil.jpg",
    ar:{t:"زيت التوفير", d:"ريلز لمركز تغيير زيت السيارات."},
    en:{t:"Tawfeer Oil", d:"Reel for a car oil-change centre."}},
+  {cat:"branding", shape:"wide", time:"", cover:"images/al-musa/01.jpg",
+   images:["images/al-musa/01.jpg","images/al-musa/02.jpg","images/al-musa/03.jpg","images/al-musa/04.jpg","images/al-musa/05.jpg","images/al-musa/06.jpg","images/al-musa/07.jpg"],
+   ar:{t:"مشجّرة آل موسى", d:"مشروع مشجّرة عائلية كاملة: الشجرة الرئيسية، ومشجّرات الفروع، ومخطط الجاهزية، والإحصائيات، وتقارير المراجعة."},
+   en:{t:"Al Musa Family Tree", d:"A complete family-tree project: the main tree, branch trees, a readiness map, statistics and review reports."}},
   {cat:"branding", shape:"wide", time:"", cover:"images/emkanat/03.jpg",
    images:["images/emkanat/01.jpg","images/emkanat/02.jpg","images/emkanat/03.jpg","images/emkanat/04.jpg","images/emkanat/05.jpg","images/emkanat/06.jpg","images/emkanat/07.jpg","images/emkanat/08.jpg","images/emkanat/09.jpg","images/emkanat/10.jpg"],
    ar:{t:"EMKANAT", d:"هوية بصرية لوكالة تسويق: اللوجو، والخطوط، والألوان، والمطبوعات."},
