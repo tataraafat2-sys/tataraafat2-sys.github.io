@@ -242,15 +242,17 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
   .case .txt{position:static}
   .case:nth-child(even) .txt{order:0}
   .index{flex-direction:column;height:auto}
-  .ix{height:120px;flex:none;border-radius:60px}
+  .ix{height:110px;flex:none;border-radius:60px;transition:height .7s var(--ease),border-color .5s}
   .ix:hover{flex:none}
+  .ix.on{height:200px;border-color:var(--red)}
+  .ix.on img{filter:none;transform:scale(1.06)}
   .ix .lab{display:flex;align-items:center;justify-content:space-between;inset:0;padding:0 34px;background:linear-gradient(to left,rgba(11,11,12,.9),rgba(11,11,12,.3))}
   .ix .lab b{margin:0}
   .nav nav>a:not(.btn){display:none}
-  .vtrack{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
-  .vtrack::-webkit-scrollbar{display:none}
-  .vcard{scroll-snap-align:center}
-  .vhint{display:none}
+}
+@media (hover:none){
+  .btn,.tree,.bento button,.vcard,.ix,.lnk{-webkit-tap-highlight-color:transparent}
+  .btn:active,.tree:active,.bento button:active,.vcard:active,.lnk:active{transform:scale(.96);transition:transform .15s}
 }
 @media (max-width:700px){
   .does{grid-template-columns:1fr}
@@ -258,7 +260,9 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
   .nav .btn{padding:11px}
   .title .script{position:static;display:block;transform:rotate(-4deg);margin-top:14px;text-align:right}
   .bento{grid-auto-rows:110px}
-  .vcard{height:62vh}
+  .vcard{height:52svh}
+  #video{padding-top:90px!important}
+  #video .sh{margin-bottom:24px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -385,9 +389,7 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
     <div class="info">
       <a href="tel:+966558815260" dir="ltr">055 881 5260</a>
       <a href="mailto:tataraafat2@gmail.com">tataraafat2@gmail.com</a>
-      <a href="https://www.behance.net/tataraafataf752048" target="_blank" rel="noopener">Behance</a>
-      <a href="https://x.com/cbz7718" target="_blank" rel="noopener">X @cbz7718</a>
-    </div>
+      <a href="https://www.behance.net/tataraafataf752048" target="_blank" rel="noopener">Behance</a>    </div>
   </div>
 </section>
 </main>
@@ -574,7 +576,24 @@ function animate(){
     G.to(".cap",{yPercent:i=>[-30,-55,-20][i]||-30,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   });
   /* the authored moment: video reel pinned and pulled sideways */
-  mm.add("(min-width:1001px)",()=>{
+  /* phones and tablets: motion that needs no mouse */
+  mm.add("(max-width:1000px)",()=>{
+    /* contents list: the capsule in the middle of the screen opens up */
+    $$(".ix").forEach(x=>ScrollTrigger.create({trigger:x,start:"top 55%",end:"bottom 55%",toggleClass:"on"}));
+    /* hero capsules float, and the red light drifts on its own */
+    G.to(".cap",{y:i=>[-14,12,-10][i]||-10,duration:i=>2.6+i*.4,ease:"sine.inOut",yoyo:true,repeat:-1});
+    G.fromTo(".hero",{"--mx":"20%","--my":"25%"},{"--mx":"85%","--my":"70%",duration:7,ease:"sine.inOut",yoyo:true,repeat:-1});
+    /* family trees: the two columns drift at different speeds */
+    $$(".tree").forEach((t,i)=>G.to(t,{y:i%2?-40:20,ease:"none",scrollTrigger:{trigger:t,start:"top bottom",end:"bottom top",scrub:true}}));
+    /* work images: a slow push-in while scrolling */
+    $$(".bento button:first-child img").forEach(im=>G.fromTo(im,{scale:1.25},{scale:1,ease:"none",scrollTrigger:{trigger:im,start:"top bottom",end:"bottom top",scrub:true}}));
+    /* services and tools slide in from the side */
+    G.from(".does li",{x:lang==="ar"?60:-60,duration:1,ease:"expo.out",stagger:.08,scrollTrigger:{trigger:"#does",start:"top 85%"}});
+    G.from(".tools span",{scale:0,opacity:0,duration:.8,ease:"back.out(2)",stagger:.07,scrollTrigger:{trigger:"#tools",start:"top 90%"}});
+    /* big section numbers count in sideways as they pass */
+    $$(".sh .no").forEach(n=>G.to(n,{x:lang==="ar"?-30:30,ease:"none",scrollTrigger:{trigger:n,start:"top bottom",end:"bottom top",scrub:true}}));
+  });
+  mm.add("all",()=>{
     const tr=$("#vtrack"),dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
     if(dist()<40)return;
     G.fromTo(tr,{x:0},{x:()=>(lang==="ar"?1:-1)*dist(),ease:"none",
