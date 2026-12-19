@@ -27,6 +27,7 @@ html{background:var(--ink);scrollbar-color:var(--red2) var(--ink)}
 ::selection{background:var(--red);color:var(--onred)}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:var(--red2);border-radius:10px;border:2px solid var(--ink)}
 body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 html[lang="en"] body{font-family:"Alexandria",sans-serif;line-height:1.65}
 body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -410,6 +411,10 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
    لو عايز تحط صورة من جهازك اكتب المسار كامل "images/اسم.jpg"       */
 const BE="https://mir-s3-cdn-cf.behance.net/project_modules/1400/";
 const PROJECTS=[
+  {sec:"social",be:"",
+   imgs:["images/rukn/01.jpg","images/rukn/cover.jpg",...Array.from({length:22},(_,k)=>`images/rukn/${String(k+2).padStart(2,"0")}.jpg`)],
+   ar:{t:"ركن دجاجتي",d:"منيو مطبوع بأربع طيّات، وسلسلة بوستات سوشيال لأطباق المطعم: الأكل هو البطل، والسعر واضح، وزرار الطلب حاضر.",tags:["منيو","سوشيال ميديا","مطاعم"]},
+   en:{t:"Rukn Dajajati",d:"A four-panel printed menu and a social series for the restaurant's dishes: the food leads, the price is clear, the order button is always there.",tags:["Menu","Social media","Restaurants"]}},
   {sec:"social",be:"https://www.behance.net/gallery/244336249/_",
    imgs:["ec1624244336249.6995642a548b5.jpg","970f94244336249.6995642a550d8.jpg","438472244336249.6995642a5567d.jpg","349c40244336249.6995642a54054.jpg"],
    ar:{t:"حملة سوشيال ميديا عقارية",d:"تصميمات سوشيال لمزادات وتطبيقات عقارية: إعلان، وتفاصيل المزاد، ودعوة واضحة للتسجيل.",tags:["سوشيال ميديا","عقارات","حملات"]},
