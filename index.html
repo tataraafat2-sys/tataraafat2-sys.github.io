@@ -265,8 +265,7 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
   #video .sh{margin-bottom:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .loader{display:none}
+  body::after,.badge-rot svg{animation:none}
 }
 </style>
 </head>
@@ -402,7 +401,9 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"><\/script>')</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>window.ScrollTrigger||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"><\/script>')</script>
 <script>
 /* ===================== عدّل هنا =====================
    الصور من البيهانس: اسم الملف بس، والموقع بيكمّل الرابط.
@@ -501,7 +502,8 @@ let lang="ar";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer=matchMedia("(hover:hover) and (pointer:fine)").matches;
-const G=window.gsap&&!reduce?window.gsap:null;
+/* "reduce motion" phones still get motion, just calmer: fades instead of parallax and pinning */
+const G=window.gsap&&window.ScrollTrigger?window.gsap:null;
 if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
 const src=f=>/^(https?:|images\/)/.test(f)?f:BE+f;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -510,7 +512,7 @@ const SECS=[["about","01",{ar:"عنّي",en:"About"},"images/emkanat/09.jpg"],["
 /* render */
 function render(){
   $("#caps").innerHTML='<div class="ring" id="ring"></div>'+VIDEOS.filter(v=>v.shape==="tall").map((v,i)=>
-    `<button class="cap" type="button" data-v="${i}" aria-label="${esc(v[lang].t)}" data-cursor>${reduce?`<img src="${v.cover}" alt="">`:`<video src="${v.video}" poster="${v.cover}" muted loop playsinline autoplay preload="metadata"></video>`}</button>`).join("");
+    `<button class="cap" type="button" data-v="${i}" aria-label="${esc(v[lang].t)}" data-cursor><video src="${v.video}" poster="${v.cover}" muted loop playsinline autoplay preload="metadata"></video></button>`).join("");
   const words=lang==="ar"?["BRANDING","<em>سوشيال ميديا</em>","MOTION","<em>مطبوعات</em>","VIDEO","<em>تغليف</em>","SOCIAL MEDIA","<em>هوية بصرية</em>"]:["BRANDING","SOCIAL MEDIA","MOTION","PRINT","VIDEO","PACKAGING"];
   const one=`<span>${words.join("<i></i>")}<i></i></span>`;
   $("#marq").innerHTML=one+one+one+one;
@@ -529,10 +531,10 @@ function render(){
     `<button class="tree" type="button" data-p="${i}" data-cursor><span class="arch"><img src="${src(p.imgs[0])}" alt="${esc(p[lang].t)}" loading="lazy"></span>
       <span class="tmeta"><b>${esc(p[lang].t)}</b>${p.imgs.length>1?`<span>${p.imgs.length} ${lang==="ar"?"تصميمات":"designs"}</span>`:""}</span></button>`).join("")
     +VIDEOS.map((v,i)=>[v,i]).filter(([v])=>v.tree).map(([v,i])=>
-    `<button class="tree" type="button" data-v="${i}" data-cursor><span class="arch">${v.video&&!reduce?`<video src="${v.video}" poster="${v.cover}" muted loop playsinline preload="none" data-lazy></video>`:`<img src="${v.cover}" alt="" loading="lazy">`}<span class="play" aria-hidden="true"></span></span>
+    `<button class="tree" type="button" data-v="${i}" data-cursor><span class="arch">${v.video?`<video src="${v.video}" poster="${v.cover}" muted loop playsinline preload="none" data-lazy></video>`:`<img src="${v.cover}" alt="" loading="lazy">`}<span class="play" aria-hidden="true"></span></span>
       <span class="tmeta"><b>${esc(v[lang].t)}</b><span>${esc(v[lang].d)}</span></span></button>`).join("");
   $("#vtrack").innerHTML=VIDEOS.map((v,i)=>`<button class="vcard ${v.shape}" type="button" data-v="${i}" data-cursor>
-    ${v.video&&!reduce?`<video src="${v.video}" poster="${v.cover}" muted loop playsinline preload="none" data-lazy></video>`:`<img src="${v.cover}" alt="" loading="lazy">`}
+    ${v.video?`<video src="${v.video}" poster="${v.cover}" muted loop playsinline preload="none" data-lazy></video>`:`<img src="${v.cover}" alt="" loading="lazy">`}
     <span class="play" aria-hidden="true"></span><span class="meta"><b>${esc(v[lang].t)}</b><span>${esc(v[lang].d)}${v.time?` · <span dir="ltr">${v.time}</span>`:""}</span></span></button>`).join("");
 }
 
@@ -551,6 +553,19 @@ function animate(){
   if(mm)mm.revert();
   ScrollTrigger.getAll().forEach(t=>t.kill());
   mm=G.matchMedia();
+  if(reduce){
+    /* calm version: things fade up into place, nothing pins, scrubs or slides sideways */
+    mm.add("all",()=>{
+      const fade=(sel,trig,st)=>G.from(sel,{opacity:0,y:24,duration:1,ease:"power2.out",stagger:st||0,scrollTrigger:{trigger:trig,start:"top 85%"}});
+      $$(".sh").forEach(s=>fade(s.children,s,.12));
+      fade(".ix","#ixs",.1);fade(".does li","#does",.06);fade(".about .big,.about p.body,.tools","#about .about",.12);
+      $$(".case").forEach(c=>{fade(c.querySelectorAll(".txt>*"),c,.08);fade(c.querySelectorAll(".bento button"),c,.08);});
+      fade(".tree","#c-trees",.08);fade(".vcard","#vtrack",.08);fade(".contact .wrap>*",".contact",.12);
+      $$(".ix").forEach(x=>ScrollTrigger.create({trigger:x,start:"top 55%",end:"bottom 55%",toggleClass:"on"}));
+      G.to("#marq",{xPercent:-25,repeat:-1,duration:40,ease:"none"});
+    });
+    return;
+  }
   mm.add("all",()=>{
     $$(".split").forEach(h=>{splitWords(h);G.from(h.querySelectorAll(".w>span"),{yPercent:110,rotate:4,duration:1.1,ease:"expo.out",stagger:.07,scrollTrigger:{trigger:h,start:"top 85%"}});});
     $$(".sh .no").forEach(n=>G.from(n,{xPercent:lang==="ar"?40:-40,opacity:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:n,start:"top 88%"}}));
@@ -612,7 +627,7 @@ function heroIntro(){
     .from(".cap",{yPercent:60,opacity:0,clipPath:"inset(100% 0 0 0 round 999px)",duration:1.4,ease:"expo.out",stagger:.12},"-=1.1")
     .from("#ring",{scale:.4,opacity:0,rotate:-60,duration:1.4,ease:"expo.out"},"-=1.2")
     .from(".hero .sub,.hero .ctas,.avail,.nav",{opacity:0,y:24,duration:1,ease:"power3.out",stagger:.08},"-=1.1");
-  G.to("#ring",{rotate:346,duration:30,repeat:-1,ease:"none"});
+  if(!reduce)G.to("#ring",{rotate:346,duration:30,repeat:-1,ease:"none"});
 }
 
 /* cursor, magnet, spotlight */
