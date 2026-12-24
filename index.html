@@ -147,6 +147,14 @@ html[lang="en"] .sh h2{letter-spacing:-.03em}
 .does li b{font:900 clamp(30px,3vw,46px)/1 var(--display);color:var(--red);direction:ltr;min-width:2.2ch}
 .does li span{font:700 clamp(16px,1.4vw,20px)/1.35 var(--ar)}
 
+.exph{font:800 clamp(24px,2.2vw,34px)/1.2 var(--ar);margin:clamp(60px,9vh,100px) 0 22px}
+.exp{list-style:none;border-top:1px solid var(--line)}
+.exp li{display:grid;grid-template-columns:minmax(170px,.6fr) 2fr auto;align-items:baseline;gap:24px;padding:20px 6px;border-bottom:1px solid var(--line)}
+.exp li b{font:700 16px/1.4 var(--display),var(--ar);color:var(--red);white-space:nowrap}
+.exp li span{font:700 clamp(17px,1.5vw,22px)/1.4 var(--ar)}
+.exp li i{font:500 15px var(--ar);color:var(--dim)}
+@media (max-width:600px){.exp li{grid-template-columns:1fr auto;gap:4px 14px}.exp li b{grid-column:1/-1;font-size:14px}}
+
 /* cases */
 .case{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,60px);align-items:start;padding:clamp(40px,6vh,70px) 0;border-top:1px solid var(--line)}
 .case:nth-child(even) .txt{order:2}
@@ -354,10 +362,12 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
       </div>
       <div>
         <p class="big" data-i18n-html="about0">بصمّم الحاجة اللي <em>تتشاف</em>، وبحرّكها لحد ما <em>تتفتكر</em>.</p>
-        <p class="body" data-i18n="about1">مصمم جرافيك وفيديو مقيم في الرياض. بشتغل مع شركات وبراندات على الهوية البصرية، ومحتوى السوشيال ميديا، والمطبوعات والتغليف، والإعلانات والموشن جرافيك. أول سؤال بسأله في أي مشروع: الناس هتشوف ده فين، وعندنا كام ثانية قبل ما يكمّلوا سكرول؟</p>
+        <p class="body" data-i18n="about1">مصمم جرافيك وفيديو مقيم في الرياض، بخبرة أكتر من 5 سنين في السوق السعودي والمصري. بشتغل مع شركات وبراندات على الهوية البصرية، ومحتوى السوشيال ميديا، والمطبوعات والتغليف، والإعلانات والموشن جرافيك. أول سؤال بسأله في أي مشروع: الناس هتشوف ده فين، وعندنا كام ثانية قبل ما يكمّلوا سكرول؟</p>
         <div class="tools" id="tools"></div>
       </div>
     </div>
+    <h3 class="exph" data-i18n="expTitle">الخبرة</h3>
+    <ol class="exp" id="exp"></ol>
     <ul class="does" id="does"></ul>
   </div>
 </section>
@@ -479,6 +489,11 @@ const PROJECTS=[
    ar:{t:"مقايضة SWAP",d:"هوية لمقايضة العقارات بالعربي والإنجليزي: السهمين للتبادل، والدايرة لموقع العقار، والمربع لعقد المقايضة.",tags:["هوية بصرية","لوجو","عقارات"]},
    en:{t:"SWAP",d:"A bilingual identity for property swaps: the arrows stand for the exchange, the circle for the property's location and the square for the contract.",tags:["Branding","Logo","Real estate"]}},
   {sec:"brand",be:"",
+   imgs:["images/alzahrani/01.jpg","images/alzahrani/02.jpg","images/alzahrani/03.jpg","images/alzahrani/04.jpg","images/alzahrani/05.jpg"],
+   fit:[[6,"1600/1281"]],
+   ar:{t:"مؤسسة محمد إدريس الزهراني العقارية",d:"لوجو لمؤسسة عقارية: مباني مرسومة بخطوط بسيطة، ونسخ لونية للخلفيات الفاتحة والغامقة.",tags:["لوجو","عقارات"]},
+   en:{t:"Mohammed Idris Al Zahrani Real Estate",d:"Logo for a real-estate establishment: buildings drawn in clean line work, with colour versions for light and dark backgrounds.",tags:["Logo","Real estate"]}},
+  {sec:"brand",be:"",
    imgs:["images/aqarzmiat/01.jpg","images/aqarzmiat/02.jpg","images/aqarzmiat/03.jpg"],
    ar:{t:"عقارزميات",d:"تلات اتجاهات لشعار عقارزميات: رموز هندسية بألوان ترابية مع كتابة عربية واضحة.",tags:["لوجو","عقارات"]},
    en:{t:"Aqarzmiat",d:"Three logo directions for Aqarzmiat: geometric marks in earthy colours with clear Arabic lettering.",tags:["Logo","Real estate"]}},
@@ -545,6 +560,8 @@ const VIDEOS=[
    ar:{t:"ROSH GLOBAL",d:"موشن جرافيك بستايل الكولاج"},en:{t:"ROSH GLOBAL",d:"Paper-collage motion graphics"}},
   {video:"videos/tawfeer-oil.mp4",cover:"images/tawfeer-oil.jpg",shape:"tall",time:"0:37",
    ar:{t:"زيت التوفير",d:"ريلز لمركز تغيير زيت"},en:{t:"Tawfeer Oil",d:"Reel for an oil-change centre"}},
+  {video:"videos/maghanim-najd.mp4",cover:"images/maghanim-najd.jpg",shape:"tall",time:"0:30",
+   ar:{t:"مؤسسة فائز العقارية",d:"فيديو مزاد مغانم نجد"},en:{t:"Fayez Real Estate",d:"Maghanim Najd auction promo"}},
   {video:"videos/alsnap-alaqari.mp4",cover:"images/alsnap-alaqari.jpg",shape:"tall",time:"0:24",
    ar:{t:"السناب العقاري",d:"موشن جرافيك لحساب عقاري"},en:{t:"Alsnap Alaqari",d:"Motion graphics for a property account"}},
   {video:"videos/property-check.mp4",cover:"images/property-check.jpg",shape:"tall",time:"0:25",
@@ -570,7 +587,13 @@ const VIDEOS=[
   {embed:"https://adobe.io/v1/player/ccv/TzkGmpQStdN/embed?api_key=behance1&bgcolor=%23191919",cover:"https://mir-s3-cdn-cf.behance.net/projects/max_808/16573b232296197.Y3JvcCwxMTcxLDkxNSwyMzEsMA.png",shape:"wide",
    ar:{t:"فيديو لوزارة الموارد البشرية",d:"فيديو توعوي"},en:{t:"Ministry of Human Resources",d:"Awareness video"}},
 ];
-const TOOLS=["Illustrator","Photoshop","After Effects","Premiere Pro"];
+const TOOLS=["Illustrator","Photoshop","After Effects","Premiere Pro","InDesign"];
+const EXP=[
+  {y:"2025",now:1,ar:["شركة ملهمة العقارية","السعودية"],en:["Mulhima Real Estate","Saudi Arabia"]},
+  {y:"2022 – 2024",ar:["شذى الإبداع للمقاولات","السعودية"],en:["Shatha Al Ebda Contracting","Saudi Arabia"]},
+  {y:"2019 – 2021",ar:["الامتياز علم للديكورات","السعودية"],en:["Al Emtiyaz Alam for Decorations","Saudi Arabia"]},
+  {y:"2017 – 2018",ar:["Future Vision للإعلان","مصر"],en:["Future Vision for Advertising","Egypt"]},
+  {y:"2016 – 2017",ar:["Design Group","مصر"],en:["Design Group","Egypt"]}];
 const DOES={ar:["هوية بصرية ولوجوهات","تصميم سوشيال ميديا","مطبوعات وبروشورات","تغليف منتجات","موشن جرافيك","مونتاج وإعلانات فيديو"],
             en:["Brand identity and logos","Social media design","Print and brochures","Packaging","Motion graphics","Video ads and editing"]};
 /* ==================================================== */
@@ -579,8 +602,8 @@ const T={en:{navAbout:"About",navWork:"Work",navVideo:"Video",hire:"Message me o
   script:"Graphic & Video",badge:"Available for new projects",view:"View",riyadh:"Riyadh",
   sub:"I'm <b>Mostafa Raafat</b>, a graphic and video designer in Riyadh. I make brand identities, social media designs, print, and video and motion ads, and every detail has a reason.",
   indexTitle:"Contents",indexSub:"Six stops in my work. Hover any of them.",
-  aboutTitle:"About me",about0:"I design what gets <em>seen</em>, and move it until it's <em>remembered</em>.",
-  about1:"A graphic and video designer based in Riyadh. I work with companies and brands on visual identity, social media content, print and packaging, commercials and motion graphics. The first question I ask on any project: where will people see this, and how many seconds do we have before they scroll?",
+  aboutTitle:"About me",expTitle:"Experience",about0:"I design what gets <em>seen</em>, and move it until it's <em>remembered</em>.",
+  about1:"A graphic and video designer based in Riyadh, with 5+ years of experience across the Saudi and Egyptian markets. I work with companies and brands on visual identity, social media content, print and packaging, commercials and motion graphics. The first question I ask on any project: where will people see this, and how many seconds do we have before they scroll?",
   socialTitle:"Social media",socialSub:"Posts and campaigns that stop the scroll, for real-estate firms, apps and brands.",
   brandTitle:"Brand identity",brandSub:"Logos and full identities: type, colour and applications.",
   profTitle:"Company profiles",profSub:"Corporate profiles and booklets that present a company and its projects from the first page to the last.",
@@ -615,6 +638,7 @@ function render(){
   $("#marq").innerHTML=one+one+one+one;
   $("#ixs").innerHTML=SECS.map(([id,n,l,img])=>`<a class="ix" href="#${id}" data-cursor><img src="${img}" alt="" loading="lazy"><div class="lab"><b>${n}</b><span>${l[lang]}</span></div></a>`).join("");
   $("#tools").innerHTML=TOOLS.map(t=>`<span>${t}</span>`).join("");
+  $("#exp").innerHTML=EXP.map(e=>`<li><b>${e.now?(lang==="ar"?`${e.y} – الآن`:`${e.y} – now`):e.y}</b><span>${e[lang][0]}</span><i>${e[lang][1]}</i></li>`).join("");
   $("#does").innerHTML=DOES[lang].map((d,i)=>`<li><b>${String(i+1).padStart(2,"0")}</b><span>${d}</span></li>`).join("");
   ["social","brand","profiles","print"].forEach(sec=>{
     $("#c-"+sec).innerHTML=PROJECTS.map((p,i)=>[p,i]).filter(([p])=>p.sec===sec).map(([p,i])=>{
@@ -658,7 +682,7 @@ function animate(){
     mm.add("all",()=>{
       const fade=(sel,trig,st)=>G.from(sel,{opacity:0,y:24,duration:1,ease:"power2.out",stagger:st||0,scrollTrigger:{trigger:trig,start:"top 85%"}});
       $$(".sh").forEach(s=>fade(s.children,s,.12));
-      fade(".ix","#ixs",.1);fade(".does li","#does",.06);fade(".about .big,.about p.body,.tools","#about .about",.12);
+      fade(".ix","#ixs",.1);fade(".does li","#does",.06);fade(".exp li","#exp",.06);fade(".about .big,.about p.body,.tools","#about .about",.12);
       $$(".case").forEach(c=>{fade(c.querySelectorAll(".txt>*"),c,.08);fade(c.querySelectorAll(".bento button"),c,.08);});
       fade(".book","#c-auctions",.08);fade(".tree","#c-trees",.08);fade(".vcard","#vtrack",.08);fade(".contact .wrap>*",".contact",.12);
       $$(".ix").forEach(x=>ScrollTrigger.create({trigger:x,start:"top 55%",end:"bottom 55%",toggleClass:"on"}));
@@ -671,6 +695,7 @@ function animate(){
     $$(".sh .no").forEach(n=>G.from(n,{xPercent:lang==="ar"?40:-40,opacity:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:n,start:"top 88%"}}));
     $$(".sh p").forEach(p=>G.from(p,{opacity:0,y:20,filter:"blur(6px)",duration:1,ease:"power3.out",scrollTrigger:{trigger:p,start:"top 90%"}}));
     G.from(".ix",{clipPath:"inset(100% 0 0 0 round 999px)",duration:1.3,ease:"expo.out",stagger:.1,scrollTrigger:{trigger:"#ixs",start:"top 80%"}});
+    G.from(".exp li",{opacity:0,y:30,duration:.9,ease:"power3.out",stagger:.07,scrollTrigger:{trigger:"#exp",start:"top 85%"}});
     G.from(".does li",{opacity:0,y:30,duration:.9,ease:"power3.out",stagger:.07,scrollTrigger:{trigger:"#does",start:"top 85%"}});
     G.from(".about .big",{opacity:0,y:40,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:".about",start:"top 75%"}});
     G.from(".badge-rot",{scale:.6,rotate:-90,opacity:0,duration:1.6,ease:"expo.out",scrollTrigger:{trigger:".about",start:"top 75%"}});
