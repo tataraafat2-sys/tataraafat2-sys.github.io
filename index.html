@@ -169,6 +169,11 @@ html[lang="en"] .sh h2{letter-spacing:-.03em}
 .bento button:hover img{transform:scale(1.05)}
 .bento button:first-child{border-radius:28px}
 
+/* fit: صور كاملة من غير قص. كل عنصر [عدد الأعمدة من 6, أبعاد الصورة] */
+.bento.fit{grid-auto-rows:auto}
+.bento.fit button:nth-child(n){grid-row:auto}
+@media (min-width:1001px){.case:nth-child(even){grid-template-columns:8fr 4fr}}
+
 /* family trees: arches */
 .trees{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(18px,2vw,28px) 22px}
 .tree{background:none;border:0;padding:0;color:var(--text);font:inherit;text-align:center;cursor:pointer}
@@ -183,6 +188,20 @@ html[lang="en"] .sh h2{letter-spacing:-.03em}
 .tmeta b{display:block;font:800 19px/1.3 var(--ar)}
 .tmeta span{font-size:14px;color:var(--dim)}
 @media (max-width:700px){.trees{grid-template-columns:1fr 1fr;gap:16px 12px}.tree:nth-child(even){margin-top:36px}.tmeta b{font-size:15px}}
+
+/* company profiles: booklet covers */
+.subh{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 30px;border-top:1px solid var(--line);padding-top:clamp(40px,6vh,70px);margin-bottom:34px}
+.subh h3{font:800 clamp(28px,3vw,46px)/1.15 var(--ar)}
+.subh p{color:var(--dim);max-width:32em}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}
+.book{display:flex;flex-direction:column;background:none;border:0;padding:0;color:var(--text);font:inherit;text-align:start;cursor:pointer;min-width:0}
+.book:first-child{grid-column:span 2;grid-row:span 2}
+.book .pg{position:relative;display:block;aspect-ratio:595/842;border-radius:14px;overflow:hidden;background:var(--ink3);border:1px solid var(--line);transition:border-color .5s}
+.book:first-child .pg{flex:1;aspect-ratio:auto;min-height:0;border-radius:22px}
+.book .pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.book:hover .pg{border-color:var(--red)}
+.book:hover .pg img{transform:scale(1.04)}
+@media (max-width:900px){.books{grid-template-columns:1fr 1fr;gap:22px 14px}.book:first-child{grid-row:auto}.book:first-child .pg{flex:none;aspect-ratio:595/842}}
 
 /* video: horizontal */
 .vids{overflow:hidden}
@@ -319,7 +338,7 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
 
 <section id="index" style="padding-top:clamp(60px,8vh,90px)">
   <div class="wrap">
-    <div class="sh"><h2 class="split" data-i18n="indexTitle">المحتوى</h2><p data-i18n="indexSub">خمس محطات في شغلي. عدّي على أي واحدة.</p></div>
+    <div class="sh"><h2 class="split" data-i18n="indexTitle">المحتوى</h2><p data-i18n="indexSub">ست محطات في شغلي. عدّي على أي واحدة.</p></div>
     <div class="index" id="ixs"></div>
   </div>
 </section>
@@ -357,23 +376,32 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(8px)}
   </div>
 </section>
 
+<section id="profiles" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><span class="no">04</span><h2 class="split" data-i18n="profTitle">بروفايلات شركات</h2><p data-i18n="profSub">ملفات تعريفية وكتيبات بتقدّم الشركة ومشاريعها من أول صفحة لآخر صفحة.</p></div>
+    <div id="c-profiles"></div>
+    <div class="subh"><h3 data-i18n="aucTitle">بروفايلات مزادات</h3><p data-i18n="aucSub">كتيبات مزادات عقارية: غلاف، وموعد المزاد، وصفحة لكل عقار. دوس على أي كتيب وقلّب فيه.</p></div>
+    <div class="books" id="c-auctions"></div>
+  </div>
+</section>
+
 <section id="trees" style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><span class="no">04</span><h2 class="split" data-i18n="treesTitle">مشجّرات العائلة</h2><p data-i18n="treesSub">شجرة العيلة بتتحوّل لتصميم يتعلّق على الحيطة: أسماء مرتّبة، وفروع واضحة، ولوحة تفتخر بيها.</p></div>
+    <div class="sh"><span class="no">05</span><h2 class="split" data-i18n="treesTitle">مشجّرات العائلة</h2><p data-i18n="treesSub">شجرة العيلة بتتحوّل لتصميم يتعلّق على الحيطة: أسماء مرتّبة، وفروع واضحة، ولوحة تفتخر بيها.</p></div>
     <div class="trees" id="c-trees"></div>
   </div>
 </section>
 
 <section id="print" style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><span class="no">05</span><h2 class="split" data-i18n="printTitle">مطبوعات وتغليف</h2><p data-i18n="printSub">بروشورات وتغليف منتجات معمولين عشان يتمسكوا في الإيد.</p></div>
+    <div class="sh"><span class="no">06</span><h2 class="split" data-i18n="printTitle">مطبوعات وتغليف</h2><p data-i18n="printSub">بروشورات وتغليف منتجات معمولين عشان يتمسكوا في الإيد.</p></div>
     <div id="c-print"></div>
   </div>
 </section>
 
 <section id="video" class="vids" style="padding-top:110px">
   <div class="wrap">
-    <div class="sh"><span class="no">06</span><h2 class="split" data-i18n="videoTitle">فيديو وموشن</h2><p data-i18n="videoSub">إعلانات وريلز وموشن جرافيك. دوس على أي فيديو عشان يشتغل.</p></div>
+    <div class="sh"><span class="no">07</span><h2 class="split" data-i18n="videoTitle">فيديو وموشن</h2><p data-i18n="videoSub">إعلانات وريلز وموشن جرافيك. دوس على أي فيديو عشان يشتغل.</p></div>
   </div>
   <div class="vtrack" id="vtrack"></div>
   <div class="wrap"><p class="vhint" data-i18n="vhint">كمّل سكرول عشان تشوف باقي الفيديوهات.</p></div>
@@ -415,6 +443,16 @@ const PROJECTS=[
    imgs:["images/rukn/01.jpg","images/rukn/cover.jpg",...Array.from({length:22},(_,k)=>`images/rukn/${String(k+2).padStart(2,"0")}.jpg`)],
    ar:{t:"ركن دجاجتي",d:"منيو مطبوع بأربع طيّات، وسلسلة بوستات سوشيال لأطباق المطعم: الأكل هو البطل، والسعر واضح، وزرار الطلب حاضر.",tags:["منيو","سوشيال ميديا","مطاعم"]},
    en:{t:"Rukn Dajajati",d:"A four-panel printed menu and a social series for the restaurant's dishes: the food leads, the price is clear, the order button is always there.",tags:["Menu","Social media","Restaurants"]}},
+  {sec:"social",be:"",
+   imgs:["images/khuzama/01.jpg","images/khuzama/02.jpg","images/khuzama/03.jpg","images/khuzama/04.jpg","images/khuzama/05.jpg","images/khuzama/06.jpg","images/khuzama/07.jpg","images/khuzama/08.jpg","images/khuzama/09.jpg","images/khuzama/10.jpg","images/khuzama/11.jpg","images/khuzama/12.jpg"],
+   fit:[[3,"1"],[3,"1"],[3,"1"],[3,"1"],[2,"9/16"],[2,"9/16"],[2,"9/16"]],
+   ar:{t:"منتجع ومزرعة الخزامى",d:"حملة سوشيال لعروض اليوم الوطني والإقامة في المنتجع: بوستات واستوريز وبانرات بنفس الروح الخضرا.",tags:["سوشيال ميديا","ضيافة","اليوم الوطني"]},
+   en:{t:"Al Khuzama Resort",d:"A social campaign for the resort's National Day offers and stays: posts, stories and banners in one green look.",tags:["Social media","Hospitality","National Day"]}},
+  {sec:"social",be:"",
+   imgs:["images/golden-jeddah/01.jpg","images/golden-jeddah/02.jpg","images/golden-jeddah/03.jpg"],
+   fit:[[3,"1"],[3,"1"]],
+   ar:{t:"مزاد ذهب جدة",d:"بوستات تشويق لمزاد ذهب جدة: فكرة واحدة واضحة في كل بوست، ومعالم جدة جوه شريط تحميل.",tags:["سوشيال ميديا","مزادات"]},
+   en:{t:"Golden Jeddah auction",d:"Teaser posts for the Golden Jeddah auction: one clear idea per post, with the city's landmarks on a loading bar.",tags:["Social media","Auctions"]}},
   {sec:"social",be:"https://www.behance.net/gallery/244336249/_",
    imgs:["ec1624244336249.6995642a548b5.jpg","970f94244336249.6995642a550d8.jpg","438472244336249.6995642a5567d.jpg","349c40244336249.6995642a54054.jpg"],
    ar:{t:"حملة سوشيال ميديا عقارية",d:"تصميمات سوشيال لمزادات وتطبيقات عقارية: إعلان، وتفاصيل المزاد، ودعوة واضحة للتسجيل.",tags:["سوشيال ميديا","عقارات","حملات"]},
@@ -435,6 +473,33 @@ const PROJECTS=[
    imgs:["images/emkanat/03.jpg","images/emkanat/01.jpg","images/emkanat/02.jpg","images/emkanat/04.jpg","images/emkanat/05.jpg","images/emkanat/06.jpg","images/emkanat/07.jpg","images/emkanat/08.jpg","images/emkanat/09.jpg","images/emkanat/10.jpg"],
    ar:{t:"EMKANAT",d:"هوية بصرية كاملة لوكالة تسويق: اللوجو، والخطوط، والألوان، والمطبوعات.",tags:["هوية بصرية","لوجو","مطبوعات"]},
    en:{t:"EMKANAT",d:"A full visual identity for a marketing agency: logo, type, colour and stationery.",tags:["Branding","Logo","Stationery"]}},
+  {sec:"brand",be:"",
+   imgs:["images/swap/01.jpg","images/swap/02.jpg","images/swap/03.jpg","images/swap/04.jpg","images/swap/05.jpg","images/swap/06.jpg","images/swap/07.jpg"],
+   fit:[[6,"2000/1414"],[3,"2000/1414"],[3,"2000/1414"]],
+   ar:{t:"مقايضة SWAP",d:"هوية لمقايضة العقارات بالعربي والإنجليزي: السهمين للتبادل، والدايرة لموقع العقار، والمربع لعقد المقايضة.",tags:["هوية بصرية","لوجو","عقارات"]},
+   en:{t:"SWAP",d:"A bilingual identity for property swaps: the arrows stand for the exchange, the circle for the property's location and the square for the contract.",tags:["Branding","Logo","Real estate"]}},
+  {sec:"brand",be:"",
+   imgs:["images/aqarzmiat/01.jpg","images/aqarzmiat/02.jpg","images/aqarzmiat/03.jpg"],
+   ar:{t:"عقارزميات",d:"تلات اتجاهات لشعار عقارزميات: رموز هندسية بألوان ترابية مع كتابة عربية واضحة.",tags:["لوجو","عقارات"]},
+   en:{t:"Aqarzmiat",d:"Three logo directions for Aqarzmiat: geometric marks in earthy colours with clear Arabic lettering.",tags:["Logo","Real estate"]}},
+  /* بروفايلات الشركات (profiles) وكتيبات المزادات (auctions): أول كتيب في auctions هو اللي بيظهر كبير. */
+  {sec:"profiles",be:"",
+   imgs:["images/molhimah-2026/01.jpg","images/molhimah-2026/02.jpg","images/molhimah-2026/03.jpg","images/molhimah-2026/04.jpg","images/molhimah-2026/05.jpg","images/molhimah-2026/06.jpg","images/molhimah-2026/07.jpg","images/molhimah-2026/08.jpg","images/molhimah-2026/09.jpg","images/molhimah-2026/10.jpg","images/molhimah-2026/11.jpg","images/molhimah-2026/12.jpg"],fit:[[6,"1500/1060"],[3,"1500/1060"],[3,"1500/1060"],[3,"1500/1060"],[3,"1500/1060"]],
+   ar:{t:"بروفايل ملهمة العقارية 2026",d:"الملف التعريفي لشركة ملهمة العقارية: أرقام الشركة، ومشاريعها، ومساهماتها، ومزاداتها في صفحات هادية وسهلة القراءة.",tags:["بروفايل شركة","عقارات"]},
+   en:{t:"Molhimah Real Estate profile 2026",d:"The corporate profile of Molhimah Real Estate: its numbers, projects, contributions and auctions in calm, readable pages.",tags:["Company profile","Real estate"]}},
+  ...[
+    ["ofoq-makkah",6,"أفق مكة","Ofoq Makkah"],
+    ["mahyar-riyadh",5,"مهيار الرياض","Mahyar Riyadh"],
+    ["kanz-dhurma",5,"كنز ضرما","Kanz Dhurma"],
+    ["maeen-jazan",5,"معين جازان","Maeen Jazan"],
+    ["mihad-jazan",5,"مِهاد جازان","Mihad Jazan"],
+    ["rawae-aseer",4,"روائع عسير","Rawae Aseer"],
+    ["durar-madinah",4,"درر المدينة","Durar Al Madinah"],
+    ["riwaq-alharam",5,"رواق الحرم","Riwaq Al Haram"],
+    ["nasamat-najd",4,"نسمات نجد","Nasamat Najd"],
+  ].map(([f,n,ar,en])=>({sec:"auctions",be:"",imgs:Array.from({length:n},(_,k)=>`images/auctions/${f}/${String(k+1).padStart(2,"0")}.jpg`),
+    ar:{t:"مزاد "+ar,d:"صفحات مختارة من كتيب المزاد.",tags:[]},
+    en:{t:en+" auction",d:"Selected pages from the auction booklet.",tags:[]}})),
   /* مشجّرات العائلة: كل مشجّرة جديدة انسخ بلوك من دول وغيّر الصور والاسم.
      أول صورة في imgs هي اللي بتظهر في الكارت. */
   {sec:"trees",be:"",imgs:["images/trees/al-turaif/01.jpg"],
@@ -463,6 +528,11 @@ const PROJECTS=[
    imgs:["f73741232297193.6899dedd1260d.jpg","f0b0da232297193.6899dedd134aa.jpg","5273c2232297193.6899dedd14222.jpg","72da21232297193.6899dedd12bde.jpg","9dbe15232297193.6899dedd14a74.jpg","58d20b232297193.6899dedd1506f.jpg"],
    ar:{t:"برشور منتجع ومزرعة الخزامي",d:"برشور مطبوع لمنتجع ومزرعة الخزامي: صور، وخدمات، وتجربة الزيارة.",tags:["برشور","مطبوعات"]},
    en:{t:"Al Khozama Resort brochure",d:"A printed brochure for Al Khozama resort and farm: imagery, services and the visit.",tags:["Brochure","Print"]}},
+  {sec:"print",be:"",
+   imgs:["images/khuzama-menu/01.jpg"],
+   fit:[[4,"1414/2000"]],
+   ar:{t:"منيو مزرعة الخزامى",d:"منيو مطعم المزرعة في صفحة واحدة: ست أقسام، والأسعار واضحة جنب كل صنف.",tags:["منيو","مطبوعات"]},
+   en:{t:"Al Khuzama Farm menu",d:"A one-page menu for the farm's restaurant: six sections with clear prices beside every item.",tags:["Menu","Print"]}},
   {sec:"print",be:"https://www.behance.net/gallery/240120535/A-fusion-of-design-and-innovation",
    imgs:["d5c7de240120535.693807845de16.jpg","133067240120535.693807845caca.jpg","f7cc36240120535.693807845bb8a.jpg","87bb18240120535.693807845c42d.jpg","ad4f63240120535.693807845d5ce.jpg","78f809240120535.693807845e622.jpg"],
    ar:{t:"A fusion of design and innovation",d:"تصميم تغليف لعلب مشروبات بألوان جريئة ورسومات مرحة.",tags:["تغليف","منتجات"]},
@@ -475,6 +545,24 @@ const VIDEOS=[
    ar:{t:"ROSH GLOBAL",d:"موشن جرافيك بستايل الكولاج"},en:{t:"ROSH GLOBAL",d:"Paper-collage motion graphics"}},
   {video:"videos/tawfeer-oil.mp4",cover:"images/tawfeer-oil.jpg",shape:"tall",time:"0:37",
    ar:{t:"زيت التوفير",d:"ريلز لمركز تغيير زيت"},en:{t:"Tawfeer Oil",d:"Reel for an oil-change centre"}},
+  {video:"videos/alsnap-alaqari.mp4",cover:"images/alsnap-alaqari.jpg",shape:"tall",time:"0:24",
+   ar:{t:"السناب العقاري",d:"موشن جرافيك لحساب عقاري"},en:{t:"Alsnap Alaqari",d:"Motion graphics for a property account"}},
+  {video:"videos/property-check.mp4",cover:"images/property-check.jpg",shape:"tall",time:"0:25",
+   ar:{t:"افحص قبل ما تشتري",d:"موشن كرتوني عن فحص العقار"},en:{t:"Check before you buy",d:"Cartoon motion piece on property inspection"}},
+  {video:"videos/auctions-live.mp4",cover:"images/auctions-live.jpg",shape:"wide",time:"0:32",
+   ar:{t:"تطبيق Auctions Live",d:"إعلان تطبيق مزادات عقارية"},en:{t:"Auctions Live app",d:"Promo for a property-auction app"}},
+  {video:"videos/mihad-jazan.mp4",cover:"images/mihad-jazan.jpg",shape:"wide",time:"1:09",
+   ar:{t:"مزاد مِهاد جازان",d:"فيديو تسويقي لمزاد عقاري"},en:{t:"Mihad Jazan auction",d:"Property auction promo"}},
+  {video:"videos/irth-altaif.mp4",cover:"images/irth-altaif.jpg",shape:"wide",time:"0:53",
+   ar:{t:"مزاد إرث الطائف",d:"فيديو تسويقي لمزاد عقاري"},en:{t:"Irth Al Taif auction",d:"Property auction promo"}},
+  {video:"videos/kanz-dhurma.mp4",cover:"images/kanz-dhurma.jpg",shape:"wide",time:"1:12",
+   ar:{t:"مزاد كنز ضرما",d:"فيديو تسويقي لمزاد عقاري"},en:{t:"Kanz Dhurma auction",d:"Property auction promo"}},
+  {video:"videos/rayat-aseer.mp4",cover:"images/rayat-aseer.jpg",shape:"wide",time:"0:33",
+   ar:{t:"مزاد رايات عسير",d:"فيديو تسويقي لمزاد عقاري"},en:{t:"Rayat Aseer auction",d:"Property auction promo"}},
+  {video:"videos/icon-diriyah.mp4",cover:"images/icon-diriyah.jpg",shape:"wide",time:"0:28",
+   ar:{t:"مزاد أيقونة الدرعية",d:"فيديو تسويقي لمزاد عقاري"},en:{t:"Icon of Diriyah auction",d:"Property auction promo"}},
+  {video:"videos/masharef-riyadh.mp4",cover:"images/masharef-riyadh.jpg",shape:"wide",time:"1:13",
+   ar:{t:"مزاد مشارف الرياض",d:"فيديو تسويقي لمزاد عقاري"},en:{t:"Masharef Riyadh auction",d:"Property auction promo"}},
   {embed:"https://adobe.io/v1/player/ccv/AMMtoIYfrXx/embed?api_key=behance1&bgcolor=%23191919",cover:"https://mir-s3-cdn-cf.behance.net/projects/max_808/0c17b5244839957.Y3JvcCwxMjg0LDEwMDUsMzE0LDA.png",shape:"wide",
    ar:{t:"إعلان مزاد عقاري ضخم",d:"تصميم ومونتاج إعلان مرئي"},en:{t:"Major property auction ad",d:"Design and edit of a video ad"}},
   {embed:"https://adobe.io/v1/player/ccv/TzkGmpQStdN/embed?api_key=behance1&bgcolor=%23191919",cover:"https://mir-s3-cdn-cf.behance.net/projects/max_808/16573b232296197.Y3JvcCwxMTcxLDkxNSwyMzEsMA.png",shape:"wide",
@@ -488,11 +576,13 @@ const DOES={ar:["هوية بصرية ولوجوهات","تصميم سوشيال 
 const T={en:{navAbout:"About",navWork:"Work",navVideo:"Video",hire:"Message me on WhatsApp",hire2:"Start a project on WhatsApp",seeWork:"See the work",
   script:"Graphic & Video",badge:"Available for new projects",view:"View",riyadh:"Riyadh",
   sub:"I'm <b>Mostafa Raafat</b>, a graphic and video designer in Riyadh. I make brand identities, social media designs, print, and video and motion ads, and every detail has a reason.",
-  indexTitle:"Contents",indexSub:"Five stops in my work. Hover any of them.",
+  indexTitle:"Contents",indexSub:"Six stops in my work. Hover any of them.",
   aboutTitle:"About me",about0:"I design what gets <em>seen</em>, and move it until it's <em>remembered</em>.",
   about1:"A graphic and video designer based in Riyadh. I work with companies and brands on visual identity, social media content, print and packaging, commercials and motion graphics. The first question I ask on any project: where will people see this, and how many seconds do we have before they scroll?",
   socialTitle:"Social media",socialSub:"Posts and campaigns that stop the scroll, for real-estate firms, apps and brands.",
   brandTitle:"Brand identity",brandSub:"Logos and full identities: type, colour and applications.",
+  profTitle:"Company profiles",profSub:"Corporate profiles and booklets that present a company and its projects from the first page to the last.",
+  aucTitle:"Auction profiles",aucSub:"Property-auction booklets: a cover, the auction dates and a page for each property. Click any booklet to browse it.",
   treesTitle:"Family trees",treesSub:"A family's lineage turned into a piece for the wall: ordered names, clear branches and a design to be proud of.",
   printTitle:"Print and packaging",printSub:"Brochures and packaging made to be held.",
   videoTitle:"Video and motion",videoSub:"Commercials, reels and motion graphics. Click any video to play it.",vhint:"Keep scrolling to see the rest of the videos.",
@@ -512,11 +602,11 @@ const G=window.gsap&&window.ScrollTrigger?window.gsap:null;
 if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
 const src=f=>/^(https?:|images\/)/.test(f)?f:BE+f;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SECS=[["about","01",{ar:"عنّي",en:"About"},"images/emkanat/09.jpg"],["social","02",{ar:"سوشيال ميديا",en:"Social media"},BE+"ec1624244336249.6995642a548b5.jpg"],["brand","03",{ar:"هوية بصرية",en:"Branding"},"images/emkanat/03.jpg"],["trees","04",{ar:"مشجّرات العائلة",en:"Family trees"},"images/al-musa/01.jpg"],["print","05",{ar:"مطبوعات وتغليف",en:"Print"},BE+"d5c7de240120535.693807845de16.jpg"],["video","06",{ar:"فيديو وموشن",en:"Video"},"images/rosh-global.jpg"]];
+const SECS=[["about","01",{ar:"عنّي",en:"About"},"images/emkanat/09.jpg"],["social","02",{ar:"سوشيال ميديا",en:"Social media"},BE+"ec1624244336249.6995642a548b5.jpg"],["brand","03",{ar:"هوية بصرية",en:"Branding"},"images/emkanat/03.jpg"],["profiles","04",{ar:"بروفايلات شركات",en:"Profiles"},"images/auctions/ofoq-makkah/01.jpg"],["trees","05",{ar:"مشجّرات العائلة",en:"Family trees"},"images/al-musa/01.jpg"],["print","06",{ar:"مطبوعات وتغليف",en:"Print"},BE+"d5c7de240120535.693807845de16.jpg"],["video","07",{ar:"فيديو وموشن",en:"Video"},"images/rosh-global.jpg"]];
 
 /* render */
 function render(){
-  $("#caps").innerHTML='<div class="ring" id="ring"></div>'+VIDEOS.filter(v=>v.shape==="tall").map((v,i)=>
+  $("#caps").innerHTML='<div class="ring" id="ring"></div>'+VIDEOS.slice(0,3).map((v,i)=>
     `<button class="cap" type="button" data-v="${i}" aria-label="${esc(v[lang].t)}" data-cursor><video src="${v.video}" poster="${v.cover}" muted loop playsinline autoplay preload="metadata"></video></button>`).join("");
   const words=lang==="ar"?["BRANDING","<em>سوشيال ميديا</em>","MOTION","<em>مطبوعات</em>","VIDEO","<em>تغليف</em>","SOCIAL MEDIA","<em>هوية بصرية</em>"]:["BRANDING","SOCIAL MEDIA","MOTION","PRINT","VIDEO","PACKAGING"];
   const one=`<span>${words.join("<i></i>")}<i></i></span>`;
@@ -524,14 +614,17 @@ function render(){
   $("#ixs").innerHTML=SECS.map(([id,n,l,img])=>`<a class="ix" href="#${id}" data-cursor><img src="${img}" alt="" loading="lazy"><div class="lab"><b>${n}</b><span>${l[lang]}</span></div></a>`).join("");
   $("#tools").innerHTML=TOOLS.map(t=>`<span>${t}</span>`).join("");
   $("#does").innerHTML=DOES[lang].map((d,i)=>`<li><b>${String(i+1).padStart(2,"0")}</b><span>${d}</span></li>`).join("");
-  ["social","brand","print"].forEach(sec=>{
+  ["social","brand","profiles","print"].forEach(sec=>{
     $("#c-"+sec).innerHTML=PROJECTS.map((p,i)=>[p,i]).filter(([p])=>p.sec===sec).map(([p,i])=>{
-      const im=p.imgs.slice(0,6),c=p[lang];
+      const im=p.imgs.slice(0,p.fit?p.fit.length:6),c=p[lang];
       return `<article class="case"><div class="txt"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
         <div class="more"><button class="lnk" type="button" data-p="${i}">${T[lang].gallery} <span aria-hidden="true">${lang==="ar"?"←":"→"}</span></button>${p.be?`<a class="lnk" href="${p.be}" target="_blank" rel="noopener">${T[lang].behance}</a>`:""}</div></div>
-        <div class="bento n${im.length}">${im.map((f,k)=>`<button type="button" data-p="${i}" data-cursor aria-label="${esc(c.t)} ${k+1}"><img src="${src(f)}" alt="${esc(c.t)} ${k+1}" loading="lazy"></button>`).join("")}</div></article>`;
+        <div class="bento ${p.fit?"fit":"n"+im.length}">${im.map((f,k)=>`<button type="button"${p.fit?` style="grid-column:span ${p.fit[k][0]};aspect-ratio:${p.fit[k][1]}"`:""} data-p="${i}" data-cursor aria-label="${esc(c.t)} ${k+1}"><img src="${src(f)}" alt="${esc(c.t)} ${k+1}" loading="lazy"></button>`).join("")}</div></article>`;
     }).join("");
   });
+  $("#c-auctions").innerHTML=PROJECTS.map((p,i)=>[p,i]).filter(([p])=>p.sec==="auctions").map(([p,i])=>
+    `<button class="book" type="button" data-p="${i}" data-cursor><span class="pg"><img src="${src(p.imgs[0])}" alt="${esc(p[lang].t)}" loading="lazy"></span>
+      <span class="tmeta"><b>${esc(p[lang].t)}</b></span></button>`).join("");
   $("#c-trees").innerHTML=PROJECTS.map((p,i)=>[p,i]).filter(([p])=>p.sec==="trees").map(([p,i])=>
     `<button class="tree" type="button" data-p="${i}" data-cursor><span class="arch"><img src="${src(p.imgs[0])}" alt="${esc(p[lang].t)}" loading="lazy"></span>
       <span class="tmeta"><b>${esc(p[lang].t)}</b>${p.imgs.length>1?`<span>${p.imgs.length} ${lang==="ar"?"تصميمات":"designs"}</span>`:""}</span></button>`).join("")
@@ -565,7 +658,7 @@ function animate(){
       $$(".sh").forEach(s=>fade(s.children,s,.12));
       fade(".ix","#ixs",.1);fade(".does li","#does",.06);fade(".about .big,.about p.body,.tools","#about .about",.12);
       $$(".case").forEach(c=>{fade(c.querySelectorAll(".txt>*"),c,.08);fade(c.querySelectorAll(".bento button"),c,.08);});
-      fade(".tree","#c-trees",.08);fade(".vcard","#vtrack",.08);fade(".contact .wrap>*",".contact",.12);
+      fade(".book","#c-auctions",.08);fade(".tree","#c-trees",.08);fade(".vcard","#vtrack",.08);fade(".contact .wrap>*",".contact",.12);
       $$(".ix").forEach(x=>ScrollTrigger.create({trigger:x,start:"top 55%",end:"bottom 55%",toggleClass:"on"}));
       G.to("#marq",{xPercent:-25,repeat:-1,duration:40,ease:"none"});
     });
@@ -585,6 +678,8 @@ function animate(){
       G.from(c.querySelectorAll(".bento img"),{scale:1.35,duration:1.6,ease:"expo.out",stagger:.09,scrollTrigger:{trigger:c,start:"top 78%"}});
       G.from(c.querySelectorAll(".txt>*"),{opacity:0,y:30,duration:1,ease:"power3.out",stagger:.08,scrollTrigger:{trigger:c,start:"top 78%"}});
     });
+    G.from(".book .pg",{clipPath:"inset(0 0 100% 0 round 14px)",duration:1.3,ease:"expo.out",stagger:.08,scrollTrigger:{trigger:"#c-auctions",start:"top 80%"}});
+    G.from(".book .tmeta",{opacity:0,y:20,duration:1,ease:"power3.out",stagger:.08,delay:.3,scrollTrigger:{trigger:"#c-auctions",start:"top 80%"}});
     G.from(".tree .arch",{clipPath:"inset(100% 0 0 0 round 999px 999px 26px 26px)",y:60,duration:1.4,ease:"expo.out",stagger:{each:.1,from:"start"},scrollTrigger:{trigger:"#c-trees",start:"top 80%"}});
     G.from(".tree .tmeta",{opacity:0,y:20,duration:1,ease:"power3.out",stagger:.1,delay:.3,scrollTrigger:{trigger:"#c-trees",start:"top 80%"}});
     G.to(".contact h2",{scale:1.04,scrollTrigger:{trigger:".contact",start:"top bottom",end:"bottom top",scrub:true}});
